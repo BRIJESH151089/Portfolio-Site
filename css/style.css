@@ -1846,6 +1846,14 @@ button:focus-visible {
 
 }
 
+/* Pinned card: shown before the Featured card */
+
+.project-card-pinned {
+
+    order: -2;
+
+}
+
 @media (max-width: 767px) {
 
     .projects-auto-grid {
@@ -2117,6 +2125,14 @@ button:focus-visible {
 .project-card-actions .project-action {
 
     flex: 1 1 140px;
+
+}
+
+/* Longer label (e.g. "Get it on Google Play"): wraps to its own row on narrow cards */
+
+.project-card-actions .project-action-wide {
+
+    min-width: 190px;
 
 }
 

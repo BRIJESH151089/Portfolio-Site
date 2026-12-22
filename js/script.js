@@ -30,6 +30,55 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 /* ========================================= */
+/* Projects - Type Filter                     */
+/* ========================================= */
+/* The bar ships with `hidden`, so with JS off every group simply shows. */
+
+document.addEventListener('DOMContentLoaded', () => {
+
+    const bar = document.querySelector('.project-filters');
+    const groups = Array.from(document.querySelectorAll('.project-group'));
+
+    if (!bar || !groups.length) return;
+
+    const buttons = Array.from(bar.querySelectorAll('.project-filter'));
+    const cards = Array.from(document.querySelectorAll('.project-group .project-card'));
+
+    // Keep counts in sync with the cards actually on the page.
+    buttons.forEach((btn) => {
+        const filter = btn.dataset.filter;
+        const count = filter === 'all'
+            ? cards.length
+            : cards.filter((card) => card.dataset.category === filter).length;
+        const label = btn.querySelector('.project-filter-count');
+        if (label) label.textContent = `(${count})`;
+    });
+
+    groups.forEach((group) => {
+        const count = group.querySelectorAll('.project-card').length;
+        const label = group.querySelector('.project-group-count');
+        if (label) label.textContent = `${count} project${count === 1 ? '' : 's'}`;
+    });
+
+    const applyFilter = (filter) => {
+        buttons.forEach((btn) => {
+            btn.setAttribute('aria-pressed', String(btn.dataset.filter === filter));
+        });
+        groups.forEach((group) => {
+            group.hidden = filter !== 'all' && group.dataset.group !== filter;
+        });
+    };
+
+    bar.addEventListener('click', (event) => {
+        const btn = event.target.closest('.project-filter');
+        if (btn) applyFilter(btn.dataset.filter);
+    });
+
+    bar.hidden = false;
+
+});
+
+/* ========================================= */
 /* Copy Email                                 */
 /* ========================================= */
 

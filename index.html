@@ -306,43 +306,80 @@
                 </div>
 
                 <!-- ========================================= -->
-                <!-- TEMPLATE: add a new MR / XR project card here when it is finished.
-                     Copy this block, remove the comment markers, and fill in your own
-                     title, description, tags, data-category and links. Only add a
-                     project once it is real.
-                     XR chip covers VR, AR and MR projects
+                <!-- Filter Bar (shown by js/script.js; with JS off every group stays visible) -->
+                <!-- ========================================= -->
 
-                <article class="project-card" data-category="xr">
+                <div class="project-filters" role="group" aria-label="Filter projects by type" hidden>
 
-                    <span class="project-card-category-badge">MR or XR</span>
+                    <button type="button" class="project-filter" data-filter="all" aria-pressed="true">
+                        All <span class="project-filter-count">(6)</span>
+                    </button>
 
-                    <div class="project-card-media" data-position="center">
+                    <button type="button" class="project-filter type-vr" data-filter="vr" aria-pressed="false">
+                        VR <span class="project-filter-count">(2)</span>
+                    </button>
+
+                    <button type="button" class="project-filter type-mr" data-filter="mr" aria-pressed="false">
+                        MR <span class="project-filter-count">(1)</span>
+                    </button>
+
+                    <button type="button" class="project-filter type-ar" data-filter="ar" aria-pressed="false">
+                        AR <span class="project-filter-count">(2)</span>
+                    </button>
+
+                    <button type="button" class="project-filter type-game" data-filter="game" aria-pressed="false">
+                        Game <span class="project-filter-count">(1)</span>
+                    </button>
+
+                </div>
+
+                <!-- ========================================= -->
+                <!-- TEMPLATE: add a new project card when it is finished.
+                     1. Put it inside the matching group below (VR, MR, AR or Game) and keep
+                        data-category the same as the group: "vr", "mr", "ar" or "game".
+                     2. Badge icon per type: VR bi-headset-vr, MR bi-intersect, AR bi-phone,
+                        Game bi-controller.
+                     3. A group with 1 project uses "project-group-grid project-group-grid-single"
+                        and "project-card project-card-wide". With 2 or more projects, drop both
+                        "-single" and "project-card-wide" so the cards sit in 2 columns.
+                     4. Max 5 tags. Primary button filled (project-btn-primary), "View Code"
+                        outlined (project-btn-outline).
+                     Filter and group counts update automatically. Only add a project once it is real.
+
+                <article class="project-card" data-category="vr">
+
+                    <div class="project-card-media">
                         <a href="YOUR_VIDEO_LINK" target="_blank" rel="noopener noreferrer"
                             class="project-card-media-link" aria-label="Watch PROJECT NAME video">
-                            <img src="./assets/images/YOUR_IMAGE.jpg" alt="PROJECT NAME" class="project-card-img"
-                                loading="lazy">
-                            <span class="project-card-play">
-                                <i class="bi bi-play-fill"></i>
-                            </span>
+                            <img src="./assets/images/YOUR_IMAGE.jpg" alt="PROJECT NAME - short description"
+                                class="project-card-img" width="1280" height="720" decoding="async" loading="lazy">
+                            <span class="project-card-play" aria-hidden="true"><i class="bi bi-play-fill"></i></span>
                         </a>
+                        <span class="project-badge"><i class="bi bi-headset-vr" aria-hidden="true"></i>VR</span>
                     </div>
 
                     <div class="project-card-body">
-                        <h3>PROJECT NAME</h3>
-                        <p>One or two sentences: what it is and what you built.</p>
+                        <h4 class="project-card-title">PROJECT NAME</h4>
+                        <p class="project-card-desc">One or two short sentences: what it is and what you built.</p>
 
-                        <div class="project-tags">
-                            <span>Unity</span>
-                            <span>Meta XR SDK</span>
-                            <span>Passthrough</span>
-                            <span>C#</span>
-                        </div>
+                        <ul class="project-tags">
+                            <li>Unity</li>
+                            <li>Meta Quest</li>
+                            <li>C#</li>
+                        </ul>
 
                         <div class="project-card-actions">
-                            <a href="YOUR_LINK" target="_blank" rel="noopener noreferrer" class="project-action">
-                                <i class="bi bi-play-fill"></i>
+                            <a href="YOUR_VIDEO_LINK" target="_blank" rel="noopener noreferrer"
+                                class="project-btn project-btn-primary">
+                                <i class="bi bi-play-fill" aria-hidden="true"></i>
                                 <span>Watch Video</span>
-                                <i class="bi bi-box-arrow-up-right"></i>
+                                <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
+                            </a>
+                            <a href="YOUR_GITHUB_LINK" target="_blank" rel="noopener noreferrer"
+                                class="project-btn project-btn-outline">
+                                <i class="bi bi-github" aria-hidden="true"></i>
+                                <span>View Code</span>
+                                <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
                             </a>
                         </div>
                     </div>
@@ -350,531 +387,388 @@
                 </article>
                 -->
 
-                <div class="projects-auto-grid" id="projectsGrid">
+                <div class="project-groups" id="projectGroups">
 
-                        <!-- ========================================= -->
-                        <!-- Game Project - Dabba Junction -->
-                        <!-- ========================================= -->
+                    <!-- ========================================= -->
+                    <!-- Group 1: VR - Virtual Reality -->
+                    <!-- ========================================= -->
 
-                        <article class="project-card project-card-pinned" data-category="game">
+                    <section class="project-group type-vr" data-group="vr" aria-labelledby="group-vr-title">
 
-                            <span class="project-card-category-badge">Game</span>
+                        <div class="project-group-header">
+                            <span class="project-group-icon" aria-hidden="true"><i class="bi bi-headset-vr"></i></span>
+                            <h3 class="project-group-title" id="group-vr-title">
+                                <span class="project-group-code">VR</span>
+                                <span class="project-group-name">Virtual Reality</span>
+                            </h3>
+                            <span class="project-group-count">2 projects</span>
+                        </div>
 
-                            <!-- Image -->
+                        <div class="project-group-grid">
 
-                            <div class="project-card-media" data-position="center">
+                            <!-- VR Project - EV Service Trainer (Featured) -->
 
-                                <a href="https://play.google.com/store/apps/details?id=com.brijeshyadav.dabbajunction"
-                                    target="_blank" rel="noopener noreferrer" class="project-card-media-link"
-                                    aria-label="Get Dabba Junction on Google Play">
+                            <article class="project-card" data-category="vr">
 
-                                    <img src="./assets/images/dabba-junction.jpg"
-                                        alt="Dabba Junction - Mumbai lunch-train puzzle game for Android"
-                                        class="project-card-img" width="1280" height="720" decoding="async"
-                                        loading="lazy">
-
-                                    <span class="project-card-play">
-                                        <i class="bi bi-play-fill"></i>
-                                    </span>
-
-                                </a>
-
-                            </div>
-
-
-                            <!-- Content -->
-
-                            <div class="project-card-body">
-
-                                <h3>
-                                    Dabba Junction (Android Game)
-                                </h3>
-
-                                <p>
-                                    Mumbai lunch-train puzzle game, live on Google Play. Tap junctions to switch tracks
-                                    and deliver colour-coded dabbas to the right buildings, across 15+ levels with
-                                    stars, boosters and a tutorial. Monetized with Unity LevelPlay ad mediation
-                                    (rewarded and interstitial ads) and a Unity IAP Remove Ads purchase. Unity 6, URP,
-                                    IL2CPP, 1,033 unit tests.
-                                </p>
-
-
-                                <div class="project-tags">
-
-                                    <span>Unity</span>
-                                    <span>Android</span>
-                                    <span>Google Play</span>
-                                    <span>LevelPlay</span>
-                                    <span>Unity IAP</span>
-                                    <span>C#</span>
-
-                                </div>
-
-
-                                <div class="project-card-actions">
-
-                                    <a href="https://play.google.com/store/apps/details?id=com.brijeshyadav.dabbajunction"
-                                        target="_blank" rel="noopener noreferrer" class="project-action project-action-wide">
-
-                                        <i class="bi bi-google-play"></i>
-
-                                        <span>Get it on Google Play</span>
-
-                                        <i class="bi bi-box-arrow-up-right"></i>
-
-                                    </a>
-
-                                    <a href="https://youtube.com/shorts/5PN_fJgNI6w" target="_blank"
-                                        rel="noopener noreferrer" class="project-action">
-
-                                        <i class="bi bi-play-fill"></i>
-
-                                        <span>Watch Video</span>
-
-                                        <i class="bi bi-box-arrow-up-right"></i>
-
-                                    </a>
-
-                                </div>
-
-                            </div>
-
-                        </article>
-
-                        <!-- ========================================= -->
-                        <!-- VR Project - EV Service Trainer -->
-                        <!-- ========================================= -->
-
-                        <article class="project-card project-card-featured" data-category="xr">
-
-                            <span class="project-card-featured-badge">Featured</span>
-                            <span class="project-card-category-badge">VR</span>
-
-                            <!-- Image -->
-
-                            <div class="project-card-media" data-position="center">
-
-                                <a href="https://youtu.be/n1DO1EG7Qcg" target="_blank" rel="noopener noreferrer"
-                                    class="project-card-media-link" aria-label="Watch EV Service Trainer video">
-
-                                    <img src="./assets/images/ev-service-trainer.jpg"
-                                        alt="EV Service Trainer - VR battery pack assembly training for Meta Quest"
-                                        class="project-card-img" width="1280" height="720" decoding="async"
-                                        loading="lazy">
-
-                                    <span class="project-card-play">
-                                        <i class="bi bi-play-fill"></i>
-                                    </span>
-
-                                </a>
-
-                            </div>
-
-
-                            <!-- Content -->
-
-                            <div class="project-card-body">
-
-                                <h3>
-                                    EV Service Trainer
-                                </h3>
-
-                                <p>
-                                    VR training simulation for EV battery pack assembly on Meta Quest. Fit the parts in
-                                    the right order, lift the cover with both hands, hand-start the bolts and torque them
-                                    in a cross pattern. Learn mode guides with ghosts and hints; Test mode scores the run
-                                    with a PASS/FAIL report. Controllers and hand tracking, 72 FPS, 280 unit tests.
-                                </p>
-
-
-                                <div class="project-tags">
-
-                                    <span>Unity</span>
-                                    <span>Meta Quest</span>
-                                    <span>OpenXR</span>
-                                    <span>XR Interaction Toolkit</span>
-                                    <span>Hand Tracking</span>
-                                    <span>C#</span>
-
-                                </div>
-
-
-                                <div class="project-card-actions">
-
+                                <div class="project-card-media">
                                     <a href="https://youtu.be/n1DO1EG7Qcg" target="_blank" rel="noopener noreferrer"
-                                        class="project-action">
-
-                                        <i class="bi bi-play-fill"></i>
-
-                                        <span>Watch Video</span>
-
-                                        <i class="bi bi-box-arrow-up-right"></i>
-
+                                        class="project-card-media-link" aria-label="Watch EV Service Trainer video">
+                                        <img src="./assets/images/ev-service-trainer.jpg"
+                                            alt="EV Service Trainer - VR battery pack assembly training for Meta Quest"
+                                            class="project-card-img" width="1280" height="720" decoding="async"
+                                            loading="lazy">
+                                        <span class="project-card-play" aria-hidden="true"><i class="bi bi-play-fill"></i></span>
                                     </a>
-
-                                    <a href="https://github.com/BRIJESH151089/EVServiceTrainer" target="_blank"
-                                        rel="noopener noreferrer" class="project-action">
-
-                                        <i class="bi bi-github"></i>
-
-                                        <span>View Code</span>
-
-                                        <i class="bi bi-box-arrow-up-right"></i>
-
-                                    </a>
-
+                                    <span class="project-badge"><i class="bi bi-headset-vr" aria-hidden="true"></i>VR</span>
+                                    <span class="project-card-featured-badge">Featured</span>
                                 </div>
 
-                            </div>
+                                <div class="project-card-body">
+                                    <h4 class="project-card-title">EV Service Trainer</h4>
+                                    <p class="project-card-desc">
+                                        VR training for EV battery pack assembly on Meta Quest. Learn mode guides each
+                                        step; Test mode scores the run with a pass/fail report. Supports controllers and
+                                        hand tracking at 72 FPS.
+                                    </p>
 
-                        </article>
+                                    <ul class="project-tags">
+                                        <li>Unity</li>
+                                        <li>Meta Quest</li>
+                                        <li>XR Interaction Toolkit</li>
+                                        <li>Hand Tracking</li>
+                                        <li>C#</li>
+                                    </ul>
 
-                        <!-- ========================================= -->
-                        <!-- MR Project - Room Planner -->
-                        <!-- ========================================= -->
-
-                        <article class="project-card" data-category="xr">
-
-                            <span class="project-card-category-badge">MR</span>
-
-                            <!-- Image -->
-
-                            <div class="project-card-media" data-position="center">
-
-                                <a href="https://youtu.be/DktR8WYW8kM" target="_blank" rel="noopener noreferrer"
-                                    class="project-card-media-link" aria-label="Watch Room Planner MR video">
-
-                                    <img src="./assets/images/room-planner.jpg"
-                                        alt="Room Planner mixed-reality furniture planner for Meta Quest"
-                                        class="project-card-img" width="1280" height="720" decoding="async"
-                                        loading="lazy">
-
-                                    <span class="project-card-play">
-                                        <i class="bi bi-play-fill"></i>
-                                    </span>
-
-                                </a>
-
-                            </div>
-
-
-                            <!-- Content -->
-
-                            <div class="project-card-body">
-
-                                <h3>
-                                    Room Planner (MR)
-                                </h3>
-
-                                <p>
-                                    Mixed-reality furniture planner for Meta Quest 3S. Scans the real room with MR
-                                    Utility Kit (MRUK) and passthrough, then places virtual furniture on the real floor
-                                    with live validation, room measurements, undo/redo and save/load. Layered,
-                                    unit-tested C# architecture.
-                                </p>
-
-
-                                <div class="project-tags">
-
-                                    <span>Unity</span>
-                                    <span>Meta Quest</span>
-                                    <span>Meta XR SDK</span>
-                                    <span>MRUK</span>
-                                    <span>Passthrough</span>
-                                    <span>C#</span>
-
+                                    <div class="project-card-actions">
+                                        <a href="https://youtu.be/n1DO1EG7Qcg" target="_blank" rel="noopener noreferrer"
+                                            class="project-btn project-btn-primary">
+                                            <i class="bi bi-play-fill" aria-hidden="true"></i>
+                                            <span>Watch Video</span>
+                                            <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
+                                        </a>
+                                        <a href="https://github.com/BRIJESH151089/EVServiceTrainer" target="_blank"
+                                            rel="noopener noreferrer" class="project-btn project-btn-outline">
+                                            <i class="bi bi-github" aria-hidden="true"></i>
+                                            <span>View Code</span>
+                                            <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
+                                        </a>
+                                    </div>
                                 </div>
 
+                            </article>
 
-                                <div class="project-card-actions">
+                            <!-- VR Project - Orbital Station -->
 
-                                    <a href="https://youtu.be/DktR8WYW8kM" target="_blank" rel="noopener noreferrer"
-                                        class="project-action">
+                            <article class="project-card" data-category="vr">
 
-                                        <i class="bi bi-play-fill"></i>
-
-                                        <span>Watch Video</span>
-
-                                        <i class="bi bi-box-arrow-up-right"></i>
-
-                                    </a>
-
-                                    <a href="https://github.com/BRIJESH151089/room-planner-mr" target="_blank"
-                                        rel="noopener noreferrer" class="project-action">
-
-                                        <i class="bi bi-github"></i>
-
-                                        <span>View Code</span>
-
-                                        <i class="bi bi-box-arrow-up-right"></i>
-
-                                    </a>
-
-                                </div>
-
-                            </div>
-
-                        </article>
-
-
-                        <!-- ========================================= -->
-                        <!-- AR Project - AR Ring Try-On -->
-                        <!-- ========================================= -->
-
-                        <article class="project-card" data-category="xr">
-
-                            <span class="project-card-category-badge">AR</span>
-
-                            <!-- Image -->
-
-                            <div class="project-card-media" data-position="center">
-
-                                <a href="https://youtu.be/TzItExuGbWg" target="_blank" rel="noopener noreferrer"
-                                    class="project-card-media-link" aria-label="Watch AR Ring Try-On video">
-
-                                    <img src="./assets/images/ar-ring-tryon.jpg"
-                                        alt="AR Ring Try-On - try on virtual rings with hand tracking"
-                                        class="project-card-img" width="1280" height="720" decoding="async"
-                                        loading="lazy">
-
-                                    <span class="project-card-play">
-                                        <i class="bi bi-play-fill"></i>
-                                    </span>
-
-                                </a>
-
-                            </div>
-
-
-                            <!-- Content -->
-
-                            <div class="project-card-body">
-
-                                <h3>
-                                    AR Ring Try-On
-                                </h3>
-
-                                <p>
-                                    Mobile AR app for Android that places a virtual 3D ring on your finger in real time
-                                    using MediaPipe hand tracking. Browse ring designs, with depth occlusion so the ring
-                                    wraps naturally around the finger, plus photo capture and share. Layered,
-                                    unit-tested C# architecture.
-                                </p>
-
-
-                                <div class="project-tags">
-
-                                    <span>Unity</span>
-                                    <span>MediaPipe</span>
-                                    <span>Hand Tracking</span>
-                                    <span>Android</span>
-                                    <span>C#</span>
-
-                                </div>
-
-
-                                <div class="project-card-actions">
-
-                                    <a href="https://youtu.be/TzItExuGbWg" target="_blank" rel="noopener noreferrer"
-                                        class="project-action">
-
-                                        <i class="bi bi-play-fill"></i>
-
-                                        <span>Watch Video</span>
-                                    
-                                        <i class="bi bi-box-arrow-up-right"></i>
-
-                                    </a>
-
-                                    <a href="https://github.com/BRIJESH151089/ar-ring-tryon" target="_blank"
-                                        rel="noopener noreferrer" class="project-action">
-
-                                        <i class="bi bi-github"></i>
-
-                                        <span>View Code</span>
-
-                                        <i class="bi bi-box-arrow-up-right"></i>
-
-                                    </a>
-
-                                </div>
-
-                            </div>
-
-                        </article>
-
-
-                        <!-- ========================================= -->
-                        <!-- AR Project - AR Product Viewer -->
-                        <!-- ========================================= -->
-
-                        <article class="project-card" data-category="xr">
-
-                            <span class="project-card-category-badge">AR</span>
-
-                            <!-- Image -->
-
-                            <div class="project-card-media" data-position="center">
-
-                                <a href="https://youtu.be/8dCTaCd1Hc4" target="_blank" rel="noopener noreferrer"
-                                    class="project-card-media-link" aria-label="Watch AR Product Viewer video">
-
-                                    <img src="./assets/images/ar-product-viewer.jpg"
-                                        alt="AR Product Viewer - place 3D furniture in your room"
-                                        class="project-card-img" width="1280" height="720" decoding="async"
-                                        loading="lazy">
-
-                                    <span class="project-card-play">
-                                        <i class="bi bi-play-fill"></i>
-                                    </span>
-
-                                </a>
-
-                            </div>
-
-
-                            <!-- Content -->
-
-                            <div class="project-card-body">
-
-                                <h3>
-                                    AR Product Viewer
-                                </h3>
-
-                                <p>
-                                    Mobile AR app for Android built with AR Foundation and ARCore. Point your phone at
-                                    the floor, pick furniture, and place it to scale with a ghost preview on AR anchors.
-                                    Move, rotate, scale and delete placed items, with light estimation and soft contact
-                                    shadows. Layered, unit-tested C# architecture.
-                                </p>
-
-
-                                <div class="project-tags">
-
-                                    <span>Unity</span>
-                                    <span>AR Foundation</span>
-                                    <span>ARCore</span>
-                                    <span>Android</span>
-                                    <span>C#</span>
-
-                                </div>
-
-
-                                <div class="project-card-actions">
-
-                                    <a href="https://youtu.be/8dCTaCd1Hc4" target="_blank" rel="noopener noreferrer"
-                                        class="project-action">
-
-                                        <i class="bi bi-play-fill"></i>
-
-                                        <span>Watch Video</span>
-
-                                        <i class="bi bi-box-arrow-up-right"></i>
-
-                                    </a>
-
-                                    <a href="https://github.com/BRIJESH151089/ar-product-viewer" target="_blank"
-                                        rel="noopener noreferrer" class="project-action">
-
-                                        <i class="bi bi-github"></i>
-
-                                        <span>View Code</span>
-
-                                        <i class="bi bi-box-arrow-up-right"></i>
-
-                                    </a>
-
-                                </div>
-
-                            </div>
-
-                        </article>
-
-
-
-                        <!-- ========================================= -->
-                        <!-- VR Project - Orbital Station -->
-                        <!-- ========================================= -->
-
-                        <article class="project-card" data-category="xr">
-
-                            <span class="project-card-category-badge">VR</span>
-
-                            <!-- Image -->
-
-                            <div class="project-card-media" data-position="center">
-
-                                <a href="https://youtu.be/DZ5hWwO5Y6s" target="_blank" rel="noopener noreferrer"
-                                    class="project-card-media-link" aria-label="Watch Orbital Station VR video">
-
-                                    <img src="./assets/images/orbital-station.jpg"
-                                        alt="Orbital Station VR puzzle game for Meta Quest" class="project-card-img"
-                                        width="1280" height="720" decoding="async" loading="lazy">
-
-                                    <span class="project-card-play">
-                                        <i class="bi bi-play-fill"></i>
-                                    </span>
-
-                                </a>
-
-                            </div>
-
-
-                            <!-- Content -->
-
-                            <div class="project-card-body">
-
-                                <h3>
-                                    Orbital Station VR
-                                </h3>
-
-                                <p>
-                                    Meta Quest VR puzzle game with four stations: airlock keypad, power cells,
-                                    greenhouse sorting and a command deck sequence with lever. Controllers and hand
-                                    tracking, state-machine puzzle logic and unit-tested C# game logic.
-                                </p>
-
-
-                                <div class="project-tags">
-
-                                    <span>Unity</span>
-                                    <span>Meta Quest</span>
-                                    <span>Meta XR SDK</span>
-                                    <span>OpenXR</span>
-                                    <span>C#</span>
-
-                                </div>
-
-
-                                <div class="project-card-actions">
-
+                                <div class="project-card-media">
                                     <a href="https://youtu.be/DZ5hWwO5Y6s" target="_blank" rel="noopener noreferrer"
-                                        class="project-action">
-
-                                        <i class="bi bi-play-fill"></i>
-
-                                        <span>Watch Video</span>
-
-                                        <i class="bi bi-box-arrow-up-right"></i>
-
+                                        class="project-card-media-link" aria-label="Watch Orbital Station VR video">
+                                        <img src="./assets/images/orbital-station.jpg"
+                                            alt="Orbital Station VR puzzle game for Meta Quest" class="project-card-img"
+                                            width="1280" height="720" decoding="async" loading="lazy">
+                                        <span class="project-card-play" aria-hidden="true"><i class="bi bi-play-fill"></i></span>
                                     </a>
-
-                                    <a href="https://github.com/BRIJESH151089/orbital-station-vr" target="_blank"
-                                        rel="noopener noreferrer" class="project-action">
-
-                                        <i class="bi bi-github"></i>
-
-                                        <span>View Code</span>
-
-                                        <i class="bi bi-box-arrow-up-right"></i>
-
-                                    </a>
-
+                                    <span class="project-badge"><i class="bi bi-headset-vr" aria-hidden="true"></i>VR</span>
                                 </div>
 
-                            </div>
+                                <div class="project-card-body">
+                                    <h4 class="project-card-title">Orbital Station VR</h4>
+                                    <p class="project-card-desc">
+                                        VR puzzle game for Meta Quest with four stations: airlock keypad, power cells,
+                                        greenhouse sorting and command deck. Supports controllers and hand tracking.
+                                    </p>
 
-                        </article>
+                                    <ul class="project-tags">
+                                        <li>Unity</li>
+                                        <li>Meta Quest</li>
+                                        <li>Meta XR SDK</li>
+                                        <li>OpenXR</li>
+                                        <li>C#</li>
+                                    </ul>
+
+                                    <div class="project-card-actions">
+                                        <a href="https://youtu.be/DZ5hWwO5Y6s" target="_blank" rel="noopener noreferrer"
+                                            class="project-btn project-btn-primary">
+                                            <i class="bi bi-play-fill" aria-hidden="true"></i>
+                                            <span>Watch Video</span>
+                                            <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
+                                        </a>
+                                        <a href="https://github.com/BRIJESH151089/orbital-station-vr" target="_blank"
+                                            rel="noopener noreferrer" class="project-btn project-btn-outline">
+                                            <i class="bi bi-github" aria-hidden="true"></i>
+                                            <span>View Code</span>
+                                            <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
+                                        </a>
+                                    </div>
+                                </div>
+
+                            </article>
+
+                        </div>
+
+                    </section>
+
+                    <!-- ========================================= -->
+                    <!-- Group 2: MR - Mixed Reality -->
+                    <!-- ========================================= -->
+
+                    <section class="project-group type-mr" data-group="mr" aria-labelledby="group-mr-title">
+
+                        <div class="project-group-header">
+                            <span class="project-group-icon" aria-hidden="true"><i class="bi bi-intersect"></i></span>
+                            <h3 class="project-group-title" id="group-mr-title">
+                                <span class="project-group-code">MR</span>
+                                <span class="project-group-name">Mixed Reality</span>
+                            </h3>
+                            <span class="project-group-count">1 project</span>
+                        </div>
+
+                        <div class="project-group-grid project-group-grid-single">
+
+                            <!-- MR Project - Room Planner -->
+
+                            <article class="project-card project-card-wide" data-category="mr">
+
+                                <div class="project-card-media">
+                                    <a href="https://youtu.be/DktR8WYW8kM" target="_blank" rel="noopener noreferrer"
+                                        class="project-card-media-link" aria-label="Watch Room Planner MR video">
+                                        <img src="./assets/images/room-planner.jpg"
+                                            alt="Room Planner mixed-reality furniture planner for Meta Quest"
+                                            class="project-card-img" width="1280" height="720" decoding="async"
+                                            loading="lazy">
+                                        <span class="project-card-play" aria-hidden="true"><i class="bi bi-play-fill"></i></span>
+                                    </a>
+                                    <span class="project-badge"><i class="bi bi-intersect" aria-hidden="true"></i>MR</span>
+                                </div>
+
+                                <div class="project-card-body">
+                                    <h4 class="project-card-title">Room Planner (MR)</h4>
+                                    <p class="project-card-desc">
+                                        Scans your real room on Meta Quest 3S and places virtual furniture on the real
+                                        floor, with live validation, measurements, undo/redo and save/load.
+                                    </p>
+
+                                    <ul class="project-tags">
+                                        <li>Unity</li>
+                                        <li>Meta XR SDK</li>
+                                        <li>MRUK</li>
+                                        <li>Passthrough</li>
+                                        <li>C#</li>
+                                    </ul>
+
+                                    <div class="project-card-actions">
+                                        <a href="https://youtu.be/DktR8WYW8kM" target="_blank" rel="noopener noreferrer"
+                                            class="project-btn project-btn-primary">
+                                            <i class="bi bi-play-fill" aria-hidden="true"></i>
+                                            <span>Watch Video</span>
+                                            <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
+                                        </a>
+                                        <a href="https://github.com/BRIJESH151089/room-planner-mr" target="_blank"
+                                            rel="noopener noreferrer" class="project-btn project-btn-outline">
+                                            <i class="bi bi-github" aria-hidden="true"></i>
+                                            <span>View Code</span>
+                                            <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
+                                        </a>
+                                    </div>
+                                </div>
+
+                            </article>
+
+                        </div>
+
+                    </section>
+
+                    <!-- ========================================= -->
+                    <!-- Group 3: AR - Augmented Reality -->
+                    <!-- ========================================= -->
+
+                    <section class="project-group type-ar" data-group="ar" aria-labelledby="group-ar-title">
+
+                        <div class="project-group-header">
+                            <span class="project-group-icon" aria-hidden="true"><i class="bi bi-phone"></i></span>
+                            <h3 class="project-group-title" id="group-ar-title">
+                                <span class="project-group-code">AR</span>
+                                <span class="project-group-name">Augmented Reality</span>
+                            </h3>
+                            <span class="project-group-count">2 projects</span>
+                        </div>
+
+                        <div class="project-group-grid">
+
+                            <!-- AR Project - AR Ring Try-On -->
+
+                            <article class="project-card" data-category="ar">
+
+                                <div class="project-card-media">
+                                    <a href="https://youtu.be/TzItExuGbWg" target="_blank" rel="noopener noreferrer"
+                                        class="project-card-media-link" aria-label="Watch AR Ring Try-On video">
+                                        <img src="./assets/images/ar-ring-tryon.jpg"
+                                            alt="AR Ring Try-On - try on virtual rings with hand tracking"
+                                            class="project-card-img" width="1280" height="720" decoding="async"
+                                            loading="lazy">
+                                        <span class="project-card-play" aria-hidden="true"><i class="bi bi-play-fill"></i></span>
+                                    </a>
+                                    <span class="project-badge"><i class="bi bi-phone" aria-hidden="true"></i>AR</span>
+                                </div>
+
+                                <div class="project-card-body">
+                                    <h4 class="project-card-title">AR Ring Try-On</h4>
+                                    <p class="project-card-desc">
+                                        Android app that places a 3D ring on your finger in real time using hand
+                                        tracking, with depth occlusion, photo capture and sharing.
+                                    </p>
+
+                                    <ul class="project-tags">
+                                        <li>Unity</li>
+                                        <li>MediaPipe</li>
+                                        <li>Hand Tracking</li>
+                                        <li>Android</li>
+                                        <li>C#</li>
+                                    </ul>
+
+                                    <div class="project-card-actions">
+                                        <a href="https://youtu.be/TzItExuGbWg" target="_blank" rel="noopener noreferrer"
+                                            class="project-btn project-btn-primary">
+                                            <i class="bi bi-play-fill" aria-hidden="true"></i>
+                                            <span>Watch Video</span>
+                                            <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
+                                        </a>
+                                        <a href="https://github.com/BRIJESH151089/ar-ring-tryon" target="_blank"
+                                            rel="noopener noreferrer" class="project-btn project-btn-outline">
+                                            <i class="bi bi-github" aria-hidden="true"></i>
+                                            <span>View Code</span>
+                                            <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
+                                        </a>
+                                    </div>
+                                </div>
+
+                            </article>
+
+                            <!-- AR Project - AR Product Viewer -->
+
+                            <article class="project-card" data-category="ar">
+
+                                <div class="project-card-media">
+                                    <a href="https://youtu.be/8dCTaCd1Hc4" target="_blank" rel="noopener noreferrer"
+                                        class="project-card-media-link" aria-label="Watch AR Product Viewer video">
+                                        <img src="./assets/images/ar-product-viewer.jpg"
+                                            alt="AR Product Viewer - place 3D furniture in your room"
+                                            class="project-card-img" width="1280" height="720" decoding="async"
+                                            loading="lazy">
+                                        <span class="project-card-play" aria-hidden="true"><i class="bi bi-play-fill"></i></span>
+                                    </a>
+                                    <span class="project-badge"><i class="bi bi-phone" aria-hidden="true"></i>AR</span>
+                                </div>
+
+                                <div class="project-card-body">
+                                    <h4 class="project-card-title">AR Product Viewer</h4>
+                                    <p class="project-card-desc">
+                                        Android app for placing true-to-scale 3D furniture in your room. Move, rotate
+                                        and scale items with realistic lighting and shadows.
+                                    </p>
+
+                                    <ul class="project-tags">
+                                        <li>Unity</li>
+                                        <li>AR Foundation</li>
+                                        <li>ARCore</li>
+                                        <li>Android</li>
+                                        <li>C#</li>
+                                    </ul>
+
+                                    <div class="project-card-actions">
+                                        <a href="https://youtu.be/8dCTaCd1Hc4" target="_blank" rel="noopener noreferrer"
+                                            class="project-btn project-btn-primary">
+                                            <i class="bi bi-play-fill" aria-hidden="true"></i>
+                                            <span>Watch Video</span>
+                                            <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
+                                        </a>
+                                        <a href="https://github.com/BRIJESH151089/ar-product-viewer" target="_blank"
+                                            rel="noopener noreferrer" class="project-btn project-btn-outline">
+                                            <i class="bi bi-github" aria-hidden="true"></i>
+                                            <span>View Code</span>
+                                            <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
+                                        </a>
+                                    </div>
+                                </div>
+
+                            </article>
+
+                        </div>
+
+                    </section>
+
+                    <!-- ========================================= -->
+                    <!-- Group 4: GAME - Mobile Game -->
+                    <!-- ========================================= -->
+
+                    <section class="project-group type-game" data-group="game" aria-labelledby="group-game-title">
+
+                        <div class="project-group-header">
+                            <span class="project-group-icon" aria-hidden="true"><i class="bi bi-controller"></i></span>
+                            <h3 class="project-group-title" id="group-game-title">
+                                <span class="project-group-code">GAME</span>
+                                <span class="project-group-name">Mobile Game</span>
+                            </h3>
+                            <span class="project-group-count">1 project</span>
+                        </div>
+
+                        <div class="project-group-grid project-group-grid-single">
+
+                            <!-- Game Project - Dabba Junction -->
+
+                            <article class="project-card project-card-wide" data-category="game">
+
+                                <div class="project-card-media">
+                                    <a href="https://play.google.com/store/apps/details?id=com.brijeshyadav.dabbajunction"
+                                        target="_blank" rel="noopener noreferrer" class="project-card-media-link"
+                                        aria-label="Get Dabba Junction on Google Play">
+                                        <img src="./assets/images/dabba-junction.jpg"
+                                            alt="Dabba Junction - Mumbai lunch-train puzzle game for Android"
+                                            class="project-card-img" width="1280" height="720" decoding="async"
+                                            loading="lazy">
+                                        <span class="project-card-play" aria-hidden="true"><i class="bi bi-play-fill"></i></span>
+                                    </a>
+                                    <span class="project-badge"><i class="bi bi-controller" aria-hidden="true"></i>Game</span>
+                                </div>
+
+                                <div class="project-card-body">
+                                    <h4 class="project-card-title">Dabba Junction (Android Game)</h4>
+                                    <p class="project-card-desc">
+                                        Mumbai lunch-train puzzle game, live on Google Play. Switch tracks to deliver
+                                        colour-coded dabbas across 15+ levels. Includes rewarded ads and in-app purchase.
+                                    </p>
+
+                                    <ul class="project-tags">
+                                        <li>Unity</li>
+                                        <li>Android</li>
+                                        <li>LevelPlay</li>
+                                        <li>Unity IAP</li>
+                                        <li>C#</li>
+                                    </ul>
+
+                                    <div class="project-card-actions">
+                                        <a href="https://play.google.com/store/apps/details?id=com.brijeshyadav.dabbajunction"
+                                            target="_blank" rel="noopener noreferrer"
+                                            class="project-btn project-btn-primary">
+                                            <i class="bi bi-google-play" aria-hidden="true"></i>
+                                            <span>Get it on Google Play</span>
+                                            <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
+                                        </a>
+                                        <a href="https://youtube.com/shorts/5PN_fJgNI6w" target="_blank"
+                                            rel="noopener noreferrer" class="project-btn project-btn-outline">
+                                            <i class="bi bi-play-fill" aria-hidden="true"></i>
+                                            <span>Watch Video</span>
+                                            <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
+                                        </a>
+                                    </div>
+                                </div>
+
+                            </article>
+
+                        </div>
+
+                    </section>
 
                 </div>
 
